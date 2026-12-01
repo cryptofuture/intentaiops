@@ -2386,6 +2386,9 @@ export async function manageExecution ({ ui, controller, serverId, taskId, initi
         controller.approve(serverId, taskId, revision.id, revision.stateVersion, planFingerprint(revision.plan))
         const current = controller.inspect(serverId, taskId)
         const result = await controller.resume(serverId, taskId, current.stateVersion, current.fingerprint, event => renderTaskProgress(ui, event))
+        const completedBefore = new Set(view.commands.filter(command => command.status === 'completed').map(command => command.commandId))
+        const freshResults = (controller.tasks.get(serverId, taskId).results ?? []).filter(item => !completedBefore.has(item.id))
+        if (freshResults.length) renderResults(ui, freshResults, 'Follow-up execution results')
         if (result.task.plan?.discoveryOnly && result.task.status === 'completed') initialAction = 'continue-discovery'
       } else if (action === 'remediate-security') {
         ui.info('Preparing actual updates against fresh host inventory. No new command runs without approval.')

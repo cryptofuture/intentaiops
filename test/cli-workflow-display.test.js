@@ -195,7 +195,7 @@ test('CLI presents follow-up work immediately and requires its own confirmation'
     ui.choose = async () => null
     ui.pause = async () => {}
     const controller = {
-      tasks: { get: () => ({ kind: 'ai', plan: { ...remaining, discoveryOnly: true }, status: 'completed' }), revisions: () => [{ id: 7, stateVersion: 'state', plan: remaining }] },
+      tasks: { get: () => ({ kind: 'ai', plan: { ...remaining, discoveryOnly: true }, status: 'completed', results: executed ? [{ id: 'guard', status: 'failed', result: { stderr: 'Fixture target mismatch' } }] : [] }), revisions: () => [{ id: 7, stateVersion: 'state', plan: remaining }] },
       inspect: () => ({ task: { status: 'completed' }, commands: [], revisions: [], stateVersion: 'state', fingerprint: 'decision' }),
       proposeDiscovery: async () => ({ revisionId: 7 }),
       approve: () => { decisions++ },
@@ -204,6 +204,7 @@ test('CLI presents follow-up work immediately and requires its own confirmation'
     await manageExecution({ ui, controller, serverId: 'host', taskId: 1, initialAction: 'continue-discovery' })
     assert.equal(decisions, approved ? 1 : 0)
     assert.equal(executed, approved ? 1 : 0)
+    assert.equal(output.text.includes('Fixture target mismatch'), approved)
   }
 })
 
