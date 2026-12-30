@@ -287,7 +287,7 @@ export async function setCodexSettings ({ context, planner = new CodexPlanner() 
   ui.info('Loading models and supported reasoning levels from your Codex CLI...')
   let models
   try { models = await planner.listModels() } catch (error) {
-    ui.warning(formatDiagnosticError(error))
+    ui.warn(formatDiagnosticError(error))
     await ui.pause()
     return
   }

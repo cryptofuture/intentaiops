@@ -51,10 +51,10 @@ test('model picker limits reasoning to selected Codex capabilities and preserves
     assert.deepEqual(choices, [models.map(item => item.model), selected.reasoningEfforts])
     assert.equal(saved[0].model, selected.model)
     assert.equal(saved[0].reasoningEffort, selected.reasoningEfforts.at(-1))
-    let warned = false
-    context.ui.warning = () => { warned = true }
+    let warning
+    context.ui.warn = message => { warning = message }
     await setCodexSettings({ context, planner: { listModels: async () => { throw new Error('unavailable') } } })
-    assert.equal(warned, true)
+    assert.match(warning, /unavailable/u)
     assert.equal(saved.length, 1)
     context.ui.choose = async label => label === 'Model' ? selected.model : 'minimal'
     await assert.rejects(setCodexSettings({ context, planner: { listModels: async () => models } }), /unsupported/u)
