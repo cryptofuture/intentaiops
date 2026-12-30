@@ -302,7 +302,7 @@ test('Codex model discovery uses native capabilities, includes hidden models and
         stdout: JSON.stringify({
           models: [
             { slug: 'gpt-6.2-sol', supported_reasoning_levels: [{ effort: 'low' }, { effort: 'max' }], model_messages: { instructions_template: 'never expose catalog prompts' } },
-            { slug: 'gpt-hidden', visibility: 'hide', supported_reasoning_levels: [{ effort: 'none' }, { effort: 'ultra' }] }
+            { slug: 'gpt-hidden', visibility: 'hide', supported_reasoning_levels: [{ effort: 'none' }, { effort: 'ultra' }, { effort: 'persistent' }] }
           ]
         })
       }
@@ -310,7 +310,7 @@ test('Codex model discovery uses native capabilities, includes hidden models and
   })
   assert.deepEqual(await planner.listModels(), [
     { model: 'gpt-6.2-sol', reasoningEfforts: ['low', 'max'] },
-    { model: 'gpt-hidden', reasoningEfforts: ['none', 'ultra'] },
+    { model: 'gpt-hidden', reasoningEfforts: ['none', 'ultra', 'persistent'] },
     { model: 'mimo-v2.6-pro', reasoningEfforts: ['low', 'medium', 'high'] }
   ])
   assert.deepEqual(call.args.slice(-2), ['debug', 'models'])
